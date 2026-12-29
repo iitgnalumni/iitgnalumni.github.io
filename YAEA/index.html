@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Young Alumni Excellence Awards of IIT Gandhinagar, honouring alumni for outstanding professional, academic, entrepreneurial and societal achievement early in their careers.">
 <meta property="og:title" content="IITGN Young Alumni Excellence Awards">
-<meta property="og:description" content="Meet the YAEA 2025 recipients and every awardee since 2022. Nominate an IITGN alumnus.">
+<meta property="og:description" content="Meet the YAEA 2025 recipients and every awardee since 2022.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#163850">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -248,8 +248,9 @@ footer a:hover{color:var(--sky)}
       <div class="art"><img id="poster" src="" alt="IIT Gandhinagar campus"></div>
       <div class="nom">
         <span class="nomtag" id="nomTag"></span>
-        <h2 id="nomHead">Nominations open for YAEA 2026</h2>
-        <p>Do you know an IITGN graduate worthy of recognition for a particular achievement, a successful entrepreneurial venture, or excellence in leadership, public influence, societal impact and volunteerism? Nominate an alumnus for the <strong id="nomAward">Young Alumni Excellence Award 2026</strong>.</p>
+        <h2 id="nomHead">Nominations for YAEA 2026 are closed</h2>
+        <p id="nomClosed" hidden></p>
+        <p id="nomIntro">Do you know an IITGN graduate worthy of recognition for a particular achievement, a successful entrepreneurial venture, or excellence in leadership, public influence, societal impact and volunteerism? Nominate an alumnus for the <strong id="nomAward">Young Alumni Excellence Award 2026</strong>.</p>
         <p class="deadline" id="nomDeadline"></p>
         <p style="font-size:.86rem;color:var(--muted)">Eligibility: five years since the first IITGN degree, and under 45 years of age. Anonymous or self-nominations are not considered.</p>
         <a class="btn" id="nomBtn" href="#" target="_blank" rel="noopener">Nominate an alumnus</a>
@@ -323,7 +324,7 @@ footer a:hover{color:var(--sky)}
         <p style="margin-top:8px">alumnirelations@iitgn.ac.in</p>
       </div>
       <div><h4>Awards</h4><ul>
-        <li><a href="#nominate">Submit a Nomination</a></li><li><a href="#recipients">Current Recipients</a></li><li><a href="#about">About the Award</a></li><li><a href="#faqs">FAQs</a></li></ul></div>
+        <li><a href="#nominate" id="footNom">Nominations</a></li><li><a href="#recipients">Current Recipients</a></li><li><a href="#about">About the Award</a></li><li><a href="#faqs">FAQs</a></li></ul></div>
       <div><h4>Recipients by year</h4><ul id="footYears"></ul></div>
       <div><h4>Connect</h4><ul>
         <li><a href="https://www.linkedin.com/company/ariitgn/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -359,7 +360,7 @@ var FEATURED_YEAR = 2025;
 var POSTER = "images/iitgn-campus.jpg";
 
 var NOMINATIONS = {
-  open: true,
+  open: false,   // true = nominations open, false = closed. The whole page updates from this.
   deadline: "15 Dec 2026",   // last date for nominations. Leave "" to show "announced by the Alumni Relations Office".
   form: "https://forms.gle/jvue8kmzNKeUyXGc9"
 };
@@ -545,7 +546,17 @@ if(!NOMINATIONS.open) document.getElementById("nomTag").classList.add("closed");
 document.getElementById("nomHead").textContent = NOMINATIONS.open ? "Nominations open for YAEA "+NY : "Nominations for YAEA "+NY+" are closed";
 document.getElementById("nomAward").textContent = "Young Alumni Excellence Award "+NY;
 var nb=document.getElementById("nomBtn"); nb.href=NOMINATIONS.form;
-if(!NOMINATIONS.open){nb.hidden=true}
+if(NOMINATIONS.open){
+  document.getElementById("footNom").textContent = "Submit a Nomination";
+}else{
+  nb.hidden = true;
+  document.getElementById("nomIntro").hidden = true;
+  document.getElementById("nomDeadline").hidden = true;
+  var nc = document.getElementById("nomClosed");
+  nc.textContent = "Nominations for the Young Alumni Excellence Award "+NY+" are now closed. Thank you to everyone who nominated an alumnus.";
+  nc.hidden = false;
+  document.getElementById("faqDeadline").textContent = "Nominations for YAEA "+NY+" are now closed."+(NOMINATIONS.deadline ? " The last date was "+NOMINATIONS.deadline+"." : "");
+}
 
 /* profile window */
 var modal=document.getElementById("modal"), box=document.getElementById("modalBox"), lastEl=null;
